@@ -30,7 +30,7 @@ change, to talk to the session on my own computer from Slack, and to put an app 
 
 ```mermaid
 flowchart LR
-  M["THIS REPOSITORY<br/>the method<br/>delivery · review<br/>showcase · guardrails<br/>slack-channel · gitops"]
+  M["THIS REPOSITORY<br/>the method<br/>delivery · review<br/>showcase · guardrails<br/>slack-channel · gitops<br/>engineering-practice"]
   R["EACH REPOSITORY<br/>the facts<br/>settings.json<br/>profiles/*.md<br/>.review-keys/"]
   I["EACH COMPUTER<br/>installed plugins<br/>tools/update-local.mjs"]
   S(["Claude Code session"])
@@ -54,6 +54,7 @@ flowchart LR
 | **slack-channel** | `slack-channel-setup`: chat in Slack (DM or a channel per repository) with the session on your own computer over Socket Mode; replies in threads, uploads, tool approvals as Allow/Deny buttons | `~/.claude/channels/slack/` |
 | **review** | `review-sweep` (a codebase or area → verified findings → one issue each) · `review-hotspots` (one PR → a "look here first" map of at most three entries, then at most five findings; on the session's own PR it fixes them, test first) · `fix-reviewer` agent (a fresh check of those fixes) | `.claude/profiles/review.md` |
 | **gitops** | `gitops-app-onboarding`: a new app in an ArgoCD ApplicationSet cluster: whitelists, secrets, storage, routes, the 3 am alert | `.claude/profiles/gitops.md` |
+| **engineering-practice** | the agreements the others lean on: `way-of-working` (the rules that always hold, one-way changes, definition of done) · `untrusted-content` · `telemetry` · `secrets` · `design-gap` · `feature-flags` · `testing` · `service-conventions` · `llm-evals` | `.claude/profiles/engineering-practice.md` |
 
 This repository is public: nothing here may name a host, an address, a secret or a private repository's internals. Those
 belong in the profiles of the repositories that use the skills.
@@ -257,6 +258,7 @@ open (and which may have been answered) and which claims have been untouched for
 /plugin install showcase@carnufex
 /plugin install slack-channel@carnufex
 /plugin install guardrails@carnufex
+/plugin install engineering-practice@carnufex
 ```
 
 A repository enables the plugins it uses in its own `.claude/settings.json`, for every session there:
