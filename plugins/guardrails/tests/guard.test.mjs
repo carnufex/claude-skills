@@ -126,6 +126,9 @@ test('a 3 am line in pull requests where the delivery profile is used', () => {
   fs.writeFileSync(path.join(d, 'bad.md'), 'What and why\n');
   assert.equal(hook('gh pr create --title t --body-file pr.md', d), null);
   assert.match(hook('gh pr create --title t --body-file bad.md', d), /no `3 am:` line/);
+  // The ship skill names the branch (gh cannot always tell it was pushed): the same rule holds.
+  assert.equal(hook('gh pr create --head 5-x --base main --title t --body-file pr.md', d), null);
+  assert.match(hook('gh pr create --head 5-x --base main --title t --body-file bad.md', d), /no `3 am:` line/);
   assert.match(hook('gh pr create --fill', d), /needs a body/);
   assert.equal(hook('gh pr create --title t --body "x\n3 am: n/a (docs)"', d), null);
   assert.equal(hook('gh pr create --fill', plain), null, 'no profile, no rule');
