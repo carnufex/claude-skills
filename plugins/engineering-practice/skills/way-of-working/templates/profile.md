@@ -2,7 +2,7 @@
 
 <!--
 Read by the engineering-practice plugin's skills (way-of-working, telemetry, secrets, untrusted-content, design-gap,
-feature-flags, testing, service-conventions, llm-evals).
+feature-flags, testing, service-conventions, llm-evals, database-changes, identity-and-roles).
 Facts about THIS repository only; the skills hold the method. Delete a section that does not apply: a missing section
 means "use the skill's default". Never put a secret value, a real identifier or an internal host name here if the
 repository is public.
@@ -92,3 +92,23 @@ repository is public.
 - Gate: <per segment; no case that passed every baseline run fails now>
 - Judge: <which model, which criteria, calibrated against what>
 - Model under test and where results are kept: <…>
+
+## Database
+
+- Engine and data-access library: <PostgreSQL and EF Core | …>; one context per module: <yes | no>
+- Raw SQL allowed for: <audit insert, lease, queue pick | none>
+- Roles script: `<deploy/database/bootstrap.sql>`; migration job: `<command>`; it fails when: <…>
+- New migration: `<command>`; pending-model-changes check: `<command>`
+- Change report: `<script command>` then `<report tool command>`; pipeline threshold: `<classes>`
+- Previous-version test and restore drill: <where they run>
+- Audit table and its guards: <table, revoked rights, trigger, the job's rights check>
+- Not settled: <backups, row-level security, …>
+
+## Identity
+
+- Provider and adapters: <setting name and values>; stand-in: `<folder>`; its assumptions listed in: `<README>`
+- Roles and what each means and does not mean: <table>
+- Named policies: <list>
+- Personas (synthetic): <name, groups, roles, shows> ; where the evaluation actors live: `<file>`
+- Provider orders (group, rule, resource) are fulfilled by: <team>
+

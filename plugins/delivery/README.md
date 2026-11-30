@@ -23,6 +23,9 @@ The path from an idea to verified production, the same in every repository, with
   that lead with what waits on a human; closing with a summary.
 - **decision**: when a choice is not the agent's to make, a `needs-human` question with options and a recommendation;
   answered questions picked up at session start; every precedent-setting answer recorded as an ADR.
+- **change-notes**: tell the people who use the product what is new: a short plain-language change note written with the
+  change, a `News:` line in every pull request, the manifest built into the release, and the rules for a product feature that
+  drafts, publishes and withdraws a "what's new" entry.
 - **ship**: verify → PR (`Closes #n`, Verified, `3 am:`, the key-reviewer's verdict, a demo via the showcase plugin) → merge as the repository allows → GitOps deploy (automatic or by
   command) → verify the change live → close the loop; roll back by revert.
 
@@ -36,5 +39,5 @@ The path from an idea to verified production, the same in every repository, with
 ## Profile
 
 `.claude/profiles/delivery.md`, from `skills/new-issue/templates/profile.md`: *Language* (always English, plus which product content is not), *Labels*, *Status and claims*,
-*Milestones*, *Issue template*, *Branches and commits*, *Tests policy*, *Verify*, *Review keys*, *Demo*, *Notify*, *Merge*, *Deploy*, *Live*, *Rollback*,
+*Milestones*, *Issue template*, *Branches and commits*, *Tests policy*, *Verify*, *Review keys*, *Change notes*, *Demo*, *Notify*, *Merge*, *Deploy*, *Live*, *Rollback*,
 *When it breaks* and *Decisions*.

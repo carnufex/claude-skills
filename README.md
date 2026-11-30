@@ -30,7 +30,7 @@ change, to talk to the session on my own computer from Slack, and to put an app 
 
 ```mermaid
 flowchart LR
-  M["THIS REPOSITORY<br/>the method<br/>delivery · review<br/>showcase · guardrails<br/>slack-channel · gitops<br/>engineering-practice"]
+  M["THIS REPOSITORY<br/>the method<br/>delivery · review<br/>showcase · guardrails<br/>slack-channel · gitops<br/>engineering-practice<br/>agent-platform · frontend"]
   R["EACH REPOSITORY<br/>the facts<br/>settings.json<br/>profiles/*.md<br/>.review-keys/"]
   I["EACH COMPUTER<br/>installed plugins<br/>tools/update-local.mjs"]
   S(["Claude Code session"])
@@ -48,13 +48,15 @@ flowchart LR
 
 | Plugin | What it gives a session | Profile |
 |---|---|---|
-| **delivery** | `new-issue` · `review-key` (the frozen check that says done; `keycheck.mjs` runs it) · `work-issue` (race-safe claim with `claim.mjs`, key first, build until it passes, then the `key-reviewer` agent) · `plan-milestone` · `decision` (needs-human questions, ADRs) · `ship` (verify → PR → merge → GitOps deploy → live check → rollback) | `.claude/profiles/delivery.md` |
+| **delivery** | `new-issue` · `review-key` (the frozen check that says done; `keycheck.mjs` runs it) · `work-issue` (race-safe claim with `claim.mjs`, key first, build until it passes, then the `key-reviewer` agent) · `plan-milestone` · `decision` (needs-human questions, ADRs) · `change-notes` (a plain-language note per user-visible change, the `News:` line, the manifest) · `ship` (verify → PR → merge → GitOps deploy → live check → rollback) | `.claude/profiles/delivery.md` |
 | **showcase** | `pr-demo`: a 30-second video of a PR (what changed, the animated flow, before and after, the recorded run, the review key's verdict) posted with the link to Slack | `delivery.md` (*Demo*, *Notify*) |
 | **guardrails** | hooks, no skills: refuses `git add -A`, a push without a recent fetch, a commit that changes a committed review key, a PR without a `3 am:` line; at session start lists what waits on a person and stale claims | `delivery.md` (where it applies) |
 | **slack-channel** | `slack-channel-setup`: chat in Slack (DM or a channel per repository) with the session on your own computer over Socket Mode; replies in threads, uploads, tool approvals as Allow/Deny buttons | `~/.claude/channels/slack/` |
 | **review** | `review-sweep` (a codebase or area → verified findings → one issue each) · `review-hotspots` (one PR → a "look here first" map of at most three entries, then at most five findings; on the session's own PR it fixes them, test first) · `fix-reviewer` agent (a fresh check of those fixes) | `.claude/profiles/review.md` |
 | **gitops** | `gitops-app-onboarding`: a new app in an ArgoCD ApplicationSet cluster: whitelists, secrets, storage, routes, the 3 am alert | `.claude/profiles/gitops.md` |
-| **engineering-practice** | the agreements the others lean on: `way-of-working` (the rules that always hold, one-way changes, definition of done) · `untrusted-content` · `telemetry` · `secrets` · `design-gap` · `feature-flags` · `testing` · `service-conventions` · `llm-evals` | `.claude/profiles/engineering-practice.md` |
+| **engineering-practice** | the agreements the others lean on: `way-of-working` (the rules that always hold, one-way changes, definition of done) · `untrusted-content` · `telemetry` · `secrets` · `design-gap` · `feature-flags` · `testing` · `service-conventions` · `llm-evals` · `database-changes` (additive migrations, expand then contract, the change report) · `identity-and-roles` (roles as claims, a provider adapter, a local stand-in, personas) | `.claude/profiles/engineering-practice.md` |
+| **agent-platform** | building a service that runs an LLM agent: `agent-profile` (profiles only narrow; prompt text is code) · `playbook` (what the runtime agent loads on demand) · `mcp-connector` (a server that enforces authorisation itself) · `run-lifecycle` (stored runs, a token never in a row, content that is not kept) | `.claude/profiles/agent-platform.md` |
+| **frontend** | `frontend-structure` (functionality apart from design: core, design, features; tokens; tests) plus the Angular team's `angular-developer` and `angular-new-app`, vendored unchanged | `.claude/profiles/frontend.md` |
 
 This repository is public: nothing here may name a host, an address, a secret or a private repository's internals. Those
 belong in the profiles of the repositories that use the skills.

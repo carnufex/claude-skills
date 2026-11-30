@@ -1,0 +1,19 @@
+{
+  "name": "frontend",
+  "description": "Web client work with functionality kept apart from design (core, design and feature shells with a linted import rule, tokens in two layers, how each part is tested), plus the Angular team's official agent skills vendored unchanged (angular-developer, angular-new-app). Repository facts live in .claude/profiles/frontend.md.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Christopher Rosenvall",
+    "url": "https://github.com/carnufex"
+  },
+  "repository": "https://github.com/carnufex/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "angular",
+    "design-tokens",
+    "accessibility",
+    "web",
+    "testing"
+  ]
+}

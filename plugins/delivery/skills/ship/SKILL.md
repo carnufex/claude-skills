@@ -19,13 +19,15 @@ On the branch rebased on the latest default branch (`git fetch origin && git reb
 4. Docs, ADRs and design documents the change affects are updated in the same branch.
 5. **3 am**: the change's failure would show up somewhere a person sees it (the signal named in the plan, existing or
    added). Write it in the PR as `3 am: <signal>`; pure refactors, copy and styling are exempt.
-6. **Review key**: the `key-reviewer` agent answered `PASS` on the branch as it is now (`review-key`). A commit after its
+6. **News**: where the profile has *Change notes*, a user-visible change carries a change note and the PR body a
+   `News: <path>` line (`News: none` otherwise); see `change-notes`.
+7. **Review key**: the `key-reviewer` agent answered `PASS` on the branch as it is now (`review-key`). A commit after its
    verdict means asking again.
 
 ## 2. Pull request
 
 `git push -u origin <branch>` and `gh pr create --title "<profile's PR title format>" --body-file <file>`. Body per the
-profile's template (else: what and why, `Closes #<n>`, **Verified** — what you ran and saw, `3 am:` line, screenshots),
+profile's template (else: what and why, `Closes #<n>`, **Verified** — what you ran and saw, `3 am:` line, `News:` line where the profile has *Change notes*, screenshots),
 plus a **Review key** section: the key's claim, the reviewer's verdict verbatim, and the change as a `mermaid` flowchart
 when it changes a flow (GitHub draws it). Stage explicit paths only; `git fetch` before every push — other sessions push
 to the same repository.

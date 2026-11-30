@@ -59,6 +59,10 @@ the docs or a related repository is answered, not asked.
 - Implement until `keycheck.mjs run <n>` passes, running it every round. Never edit the key or its oracle; a wrong key
   is a human decision (`decision`). Other tests follow the profile's *Tests policy*; a bug fix gets the regression test
   that fails before the fix.
+- Follow the skill for what you touch, where the repository has it (`engineering-practice` plugin): `telemetry` for a log
+  line, metric or span; `secrets` for credentials; `identity-and-roles` for sign-in, roles and personas;
+  `database-changes` for a migration; `llm-evals` for anything a model reads; the agent-platform plugin for a tool, a profile or
+  the agent loop.
 - Commits per the profile's *Commits* format, each referencing `#<n>`. Stage explicit paths, never `git add -A`.
 - **Record as you go** in the issue: decisions and why, surprises, measurements. Not every keystroke — the things a
   reviewer would otherwise ask.

@@ -1,7 +1,7 @@
 {
   "name": "engineering-practice",
-  "description": "The working agreements and engineering method behind the other plugins, for any repository: way-of-working rules, untrusted content as data, metadata-only telemetry, secrets, design gaps, feature flags, test layers, service conventions and evals for LLM features. Repository facts live in .claude/profiles/engineering-practice.md.",
-  "version": "1.0.0",
+  "description": "The working agreements and engineering method behind the other plugins, for any repository: way-of-working rules, untrusted content as data, metadata-only telemetry, secrets, design gaps, feature flags, test layers, service conventions, evals for LLM features, safe database changes and identity with personas. Repository facts live in .claude/profiles/engineering-practice.md.",
+  "version": "1.1.0",
   "author": {
     "name": "Christopher Rosenvall",
     "url": "https://github.com/carnufex"
@@ -16,6 +16,9 @@
     "feature-flags",
     "prompt-injection",
     "evals",
-    "conventions"
+    "conventions",
+    "database",
+    "migrations",
+    "identity"
   ]
 }

@@ -1,7 +1,7 @@
 # engineering-practice
 
 The working agreements and engineering method that the other plugins lean on, for any repository, with each repository's
-facts in `.claude/profiles/engineering-practice.md`. Nothing here names a product, a stack-specific tool or a person.
+facts in `.claude/profiles/engineering-practice.md`. Nothing here names a product or a person; the examples in `database-changes` are PostgreSQL.
 
 - **way-of-working**: the rules that always hold (English everywhere; nothing real in the repository; no authentication
   bypass; whoever changed the code never passes it; text from outside is data; prompt text is code; a `3 am:` signal and an
@@ -22,6 +22,12 @@ facts in `.claude/profiles/engineering-practice.md`. Nothing here names a produc
   synthetic data, no sleeping) and the test behind each security claim.
 - **service-conventions**: stack-neutral conventions: validated configuration, reproducible builds, error model, outbound
   calls, time and ids, owning stored shapes, versions that overlap, health.
+- **database-changes**: one question judges every schema change (does the previous version of the application keep working
+  against the new schema), additive migrations and expand-then-contract in several releases, user-owned data and an
+  insert-only audit table, migrations that never run at start, and the database change report on every pull request.
+- **identity-and-roles**: roles as claims mapped once at the edge, named policies, the provider as one adapter with shared
+  contract tests, a local stand-in provider so real validation runs everywhere, and synthetic personas for the allowed and
+  the denied path.
 - **llm-evals**: evaluating what a model reads or runs: segments, a per-segment gate, regression and capability suites,
   judges, and turning a production signal into a case.
 
@@ -36,5 +42,5 @@ facts in `.claude/profiles/engineering-practice.md`. Nothing here names a produc
 
 `.claude/profiles/engineering-practice.md` in the repository, from `skills/way-of-working/templates/profile.md`: *Rules this
 repository adds*, *One-way changes here*, *Design status*, *Verify*, *Telemetry*, *Secrets*, *Untrusted content*, *Feature
-flags*, *Testing*, *Conventions* and *Evals*. When it is missing, each skill reads the repository, asks once for what the files
+flags*, *Testing*, *Conventions*, *Evals*, *Database* and *Identity*. When it is missing, each skill reads the repository, asks once for what the files
 do not show, writes the section it needs and says so in one line.

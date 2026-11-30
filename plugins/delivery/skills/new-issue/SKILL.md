@@ -15,6 +15,12 @@ repository already says — `CLAUDE.md`/`AGENTS.md`, `CONTRIBUTING.md`, `.github
 `gh label list`, `gh api repos/{owner}/{repo}/milestones`, the deploy scripts and docs, `git log` (commit and PR title style).
 Write only what you found; leave a section out rather than invent a rule. Tell the user in one line that you wrote it.
 
+## What an issue may contain
+
+Issues are read by cloud models. An issue carries no production data, no real user or customer identifiers, no internal host
+names and no secrets (`way-of-working`, rule 2). A real incident is described with invented data. If the only way to explain
+the work is to paste something real, stop and ask a person to write that part.
+
 ## Procedure
 
 1. **Duplicates.** `gh issue list --state all --search "<two or three key words>"`, with a second wording. An open
@@ -43,6 +49,11 @@ Write only what you found; leave a section out rather than invent a rule. Tell t
    Title: imperative or descriptive per the profile, specific, no issue numbers. If the profile uses a project board, put
    the issue in the right column.
 6. **Report** the link, its labels and milestone, and whether it is ready.
+
+## Changes to what the model reads
+
+An issue that changes instructions, an agent profile, a skill, a tool description or schema, the model or the agent loop names
+the evaluation segments it is meant to help and the ones it could hurt. Its review key is of kind `eval` (`llm-evals`).
 
 ## Many issues at once
 

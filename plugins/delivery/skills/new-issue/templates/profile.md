@@ -63,6 +63,13 @@ Facts about THIS repository only; the skills hold the method. A missing section 
 - What the checks need running: <e.g. `docker compose up -d` (legacy on :8080), candidate `dotnet run` on :8081>
 - Usual kinds here: <parity against the legacy API | e2e checks that measure the UI | eval sets>
 
+## Change notes
+
+<!-- Omit when the product has no news channel. See the change-notes skill. -->
+- Notes folder: `<changes/>`; check and manifest commands: `<command>`
+- Does the product show news in the application: <no | yes: module, who may publish>
+- Language of the notes: <English | the product's user language>
+
 ## Demo
 
 <!-- Read by the showcase plugin's pr-demo skill. Leave out to skip demos. -->
