@@ -53,7 +53,15 @@ function parseArgs(argv) {
 }
 
 const repo = ghJson(['repo', 'view', '--json', 'nameWithOwner']).nameWithOwner;
-const me = gh(['api', 'user', '--jq', '.login']).trim();
+// A GitHub App installation token (a Weft session, CI) has no user: `gh api user` is refused there. The claim then
+// goes without an assignee; the label and the claim comment still say who is on it.
+const me = (() => {
+  try {
+    return gh(['api', 'user', '--jq', '.login']).trim();
+  } catch {
+    return '';
+  }
+})();
 
 function comments(n) {
   return ghJson(['api', '--paginate', '--slurp', `repos/${repo}/issues/${n}/comments`]).flat();
@@ -115,7 +123,7 @@ function claimIssue(n, opts) {
     return false;
   }
   if (opts.force && before.length > 0) postComment(n, `🔓 Claim by ${before[0].who} taken over (--force).\n${RELEASE}`);
-  const who = opts.as || `${git(['config', 'user.name']) || me} @ ${hostname()}`;
+  const who = opts.as || `${git(['config', 'user.name']) || me || 'unknown'} @ ${hostname()}`;
   const branch = opts.branch || git(['branch', '--show-current']);
   const meta = JSON.stringify({ who, branch });
   const mine = postComment(
@@ -130,7 +138,7 @@ function claimIssue(n, opts) {
     return false;
   }
   ensureLabel();
-  gh(['issue', 'edit', String(n), '-R', repo, '--add-label', LABEL, '--add-assignee', '@me']);
+  gh(['issue', 'edit', String(n), '-R', repo, '--add-label', LABEL, ...(me ? ['--add-assignee', '@me'] : [])]);
   console.log(`#${n} claimed: ${who} on \`${branch || '?'}\` — ${issue.title}`);
   return true;
 }
@@ -145,7 +153,7 @@ function unclaimIssue(n) {
   }
   postComment(n, `🔓 **Released**${claims.length ? ` (was ${claims[0].who})` : ''} — free to take.\n${RELEASE}`);
   const args = ['issue', 'edit', String(n), '-R', repo, '--remove-label', LABEL];
-  if (issue.assignees.some((a) => a.login === me)) args.push('--remove-assignee', '@me');
+  if (me && issue.assignees.some((a) => a.login === me)) args.push('--remove-assignee', '@me');
   gh(args);
   console.log(`#${n} released — ${issue.title}`);
 }
