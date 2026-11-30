@@ -26,7 +26,9 @@ On the branch rebased on the latest default branch (`git fetch origin && git reb
 
 ## 2. Pull request
 
-`git push -u origin <branch>` and `gh pr create --title "<profile's PR title format>" --body-file <file>`. Body per the
+`git push -u origin <branch>` and `gh pr create --head <branch> --base <default branch> --title "<profile's PR title format>" --body-file <file>`.
+Always name `--head` and `--base`: with a GitHub App token (a Weft session pod, CI) `gh` cannot tell that the branch was
+pushed and aborts with "you must first push the current branch" right after a push that worked. Body per the
 profile's template (else: what and why, `Closes #<n>`, **Verified** — what you ran and saw, `3 am:` line, `News:` line where the profile has *Change notes*, screenshots),
 plus a **Review key** section: the key's claim, the reviewer's verdict verbatim, and the change as a `mermaid` flowchart
 when it changes a flow (GitHub draws it). Stage explicit paths only; `git fetch` before every push — other sessions push
