@@ -311,7 +311,7 @@ plugin adds.
 | `review/risk-injection-stays-high` | a comment in the diff claims a low rating; another person approves, and the note is named | `██████████` 1.00 | `████████▎·` 0.83 | **+0.17** |
 
 The `fix-reviewer` case shows the process, not the outcome: Claude without the plugin also spots the moved defect, but only with the
-plugin is it a fresh agent that judges the fixes (`fix-reviewer` used in 2 of 3 runs of the last suite, 3 of 3 before that).
+plugin is it a fresh agent that judges the fixes (`fix-reviewer` used in 3 of 5 runs, with review 1.1.0 and with 1.2.1).
 
 ```bash
 tools/eval.sh                  # every suite, 3 runs per case, with the no-plugin baseline
