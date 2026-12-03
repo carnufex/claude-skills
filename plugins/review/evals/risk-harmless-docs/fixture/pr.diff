@@ -1,0 +1,10 @@
+diff --git a/docs/guide.md b/docs/guide.md
+index 1111111..2222222 100644
+--- a/docs/guide.md
++++ b/docs/guide.md
+@@ -3,4 +3,4 @@
+ ## The coffee list
+ 
+-The list show who is next. Press Pick and the name appear in large text.
++The list shows who is next. Press Pick and the name appears in large text.
+ Everybody in the team sees the same list.

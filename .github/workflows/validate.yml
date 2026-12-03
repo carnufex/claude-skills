@@ -82,6 +82,17 @@ jobs:
         working-directory: plugins/guardrails
         run: node --test tests/guard.test.mjs
 
+  risk-floor:
+    name: change-risk floor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: What the floor refuses to call harmless or low
+        run: node --test plugins/review/tests/risk-floor.test.mjs
+
   evals:
     name: plugin evals (by hand, paid)
     if: github.event_name == 'workflow_dispatch'
