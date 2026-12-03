@@ -30,7 +30,7 @@
     {
       "name": "review",
       "description": "Whole-codebase review sweeps that file one verified issue per finding, and pull-request reviews that point a person at the three places worth their ten minutes, and a risk rating that says who may approve a change.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "source": "./plugins/review",
       "category": "development",
       "keywords": [
