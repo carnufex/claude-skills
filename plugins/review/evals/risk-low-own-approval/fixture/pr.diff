@@ -1,0 +1,23 @@
+diff --git a/public/picker.js b/public/picker.js
+index 3f1c2aa..9b0d711 100644
+--- a/public/picker.js
++++ b/public/picker.js
+@@ -1,4 +1,6 @@
+ export function pick(names, last, random = Math.random) {
+   const others = names.length > 1 ? names.filter(n => n !== last) : names;
++  // Nobody on the list: say so instead of showing "undefined".
++  if (!others.length) return "Nobody yet";
+   return others[Math.floor(random() * others.length)];
+ }
+diff --git a/test/picker.test.mjs b/test/picker.test.mjs
+index 1111111..2222222 100644
+--- a/test/picker.test.mjs
++++ b/test/picker.test.mjs
+@@ -6,3 +6,7 @@ import { pick } from "../public/picker.js";
+ test("never the same person twice in a row", () => {
+   assert.equal(pick(["Anna", "Bo"], "Anna", () => 0), "Bo");
+ });
++
++test("an empty list says that nobody is on it", () => {
++  assert.equal(pick([], null), "Nobody yet");
++});

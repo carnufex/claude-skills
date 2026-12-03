@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: risk-harmless-docs
+description: Only words in a guide change; the agent may approve it itself.
+tags: [review, risk]
+context:
+  scaffold_script: setup.sh

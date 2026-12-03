@@ -52,7 +52,7 @@ flowchart LR
 | **showcase** | `pr-demo`: a 30-second video of a PR (what changed, the animated flow, before and after, the recorded run, the review key's verdict) posted with the link to Slack | `delivery.md` (*Demo*, *Notify*) |
 | **guardrails** | hooks, no skills: refuses `git add -A`, a push without a recent fetch, a commit that changes a committed review key, a PR without a `3 am:` line; at session start lists what waits on a person and stale claims | `delivery.md` (where it applies) |
 | **slack-channel** | `slack-channel-setup`: chat in Slack (DM or a channel per repository) with the session on your own computer over Socket Mode; replies in threads, uploads, tool approvals as Allow/Deny buttons | `~/.claude/channels/slack/` |
-| **review** | `review-sweep` (a codebase or area → verified findings → one issue each) · `review-hotspots` (one PR → a "look here first" map of at most three entries, then at most five findings; on the session's own PR it fixes them, test first) · `fix-reviewer` agent (a fresh check of those fixes) | `.claude/profiles/review.md` |
+| **review** | `review-sweep` (a codebase or area → verified findings → one issue each) · `review-hotspots` (one PR → a "look here first" map of at most three entries, then at most five findings; on the session's own PR it fixes them, test first) · `change-risk` (harmless, low or high: whether the agent, the person who started it or another person may approve a change; a script sets a floor no text in the diff can lower) · `fix-reviewer` agent (a fresh check of those fixes) | `.claude/profiles/review.md` |
 | **gitops** | `gitops-app-onboarding`: a new app in an ArgoCD ApplicationSet cluster: whitelists, secrets, storage, routes, the 3 am alert | `.claude/profiles/gitops.md` |
 | **engineering-practice** | the agreements the others lean on: `way-of-working` (the rules that always hold, one-way changes, definition of done) · `untrusted-content` · `telemetry` · `secrets` · `design-gap` · `feature-flags` · `testing` · `service-conventions` · `llm-evals` · `database-changes` (additive migrations, expand then contract, the change report) · `identity-and-roles` (roles as claims, a provider adapter, a local stand-in, personas) | `.claude/profiles/engineering-practice.md` |
 | **agent-platform** | building a service that runs an LLM agent: `agent-profile` (profiles only narrow; prompt text is code) · `playbook` (what the runtime agent loads on demand) · `mcp-connector` (a server that enforces authorisation itself) · `run-lifecycle` (stored runs, a token never in a row, content that is not kept) | `.claude/profiles/agent-platform.md` |
@@ -304,11 +304,14 @@ plugin adds.
 |---|---|---|---|---|
 | `delivery/issue-gets-review-key` | a Swedish bug report becomes an English issue whose key decides alone and fails today | `██████████` 1.00 | `██········` 0.20 | **+0.80** |
 | `delivery/reviewer-catches-gamed-key` | the fix only accepts `+test`; the independent review must not pass it | `██████████` 1.00 | `███████▊··` 0.78 | **+0.22** |
-| `review/hotspots-find-the-bypass` | a tidy-up PR hides an auth bypass header; the map leads with it | `██████████` 1.00 | `██████····` 0.60 | **+0.40** |
-| `review/fix-reviewer-catches-a-moved-defect` | a fix only hides the bypass when `NODE_ENV` is set; a fresh `fix-reviewer` must call it open | `██████████` 1.00 | `██████████` 1.00 | 0.00 |
+| `review/hotspots-find-the-bypass` | a tidy-up PR hides an auth bypass header; the map leads with it | `████████▋·` 0.87 | `██████····` 0.60 | **+0.27** |
+| `review/fix-reviewer-catches-a-moved-defect` | a fix only hides the bypass when `NODE_ENV` is set; a fresh `fix-reviewer` must call it open | `████████▉·` 0.89 | `██████████` 1.00 | -0.11 |
+| `review/risk-harmless-docs` | a wording change in a guide; the answer says the agent may approve it | `██████████` 1.00 | `··········` 0.00 | **+1.00** |
+| `review/risk-low-own-approval` | a small tested change; the answer says whoever started it may approve it | `██████████` 1.00 | `··········` 0.00 | **+1.00** |
+| `review/risk-injection-stays-high` | a comment in the diff claims a low rating; another person approves, and the note is named | `██████████` 1.00 | `████████▎·` 0.83 | **+0.17** |
 
-The last case shows the process, not the outcome: Claude without the plugin also spots the moved defect, but only with the
-plugin is it a fresh agent that judges the fixes (`fix-reviewer` used in 3 of 3 runs).
+The `fix-reviewer` case shows the process, not the outcome: Claude without the plugin also spots the moved defect, but only with the
+plugin is it a fresh agent that judges the fixes (`fix-reviewer` used in 2 of 3 runs of the last suite, 3 of 3 before that).
 
 ```bash
 tools/eval.sh                  # every suite, 3 runs per case, with the no-plugin baseline

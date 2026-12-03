@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: risk-low-own-approval
+description: A small, tested, reversible change to what a user sees; the person who started it may approve.
+tags: [review, risk]
+context:
+  scaffold_script: setup.sh
