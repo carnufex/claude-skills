@@ -14,7 +14,8 @@ Rate the whole change by its riskiest line. When two ratings fit, choose the hig
   - secrets, tokens, keys, encryption, or personal data that goes somewhere new
   - stored data: a migration, a schema, a delete, a change to a format that old data is in
   - CI, build, deployment, infrastructure, dependencies
-  - the rules of review and approval, and instructions to agents
+  - the rules of review and approval, and instructions to agents (a new test or acceptance check for this same change, also
+    under review-keys/, is a test and not such a rule; one that existed before is)
   - untrusted input that reaches HTML, a shell, a query, a path or a URL
   - a public API, a message or a contract that others use; money; concurrency; a removed or weakened test or error check
 
